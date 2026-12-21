@@ -6,7 +6,7 @@
 
 [打开在线工具](https://heic.dalewang1995.workers.dev/)
 
-![图片格式转换界面](docs/screenshot-zh.png)
+<img src="docs/screenshot-zh.png" width="320" alt="图片格式转换界面" />
 
 ## 功能
 
@@ -34,8 +34,6 @@
 ├── docs/
 │   ├── screenshot-en.png
 │   └── screenshot-zh.png
-├── .assetsignore
-├── wrangler.toml                   # Cloudflare Worker 静态资源部署配置
 ├── README.md
 └── README.zh-CN.md
 ```
@@ -50,16 +48,6 @@ npx serve .
 
 项目使用原生 ES Modules 并会请求静态资源，直接双击 `index.html` 以 `file://` 打开无法运行。
 
-## 部署
-
-站点就是纯静态文件。部署到 Cloudflare Workers 静态资源：
-
-```bash
-npx wrangler deploy
-```
-
-`wrangler.toml` 把资源目录设为仓库根目录；`.assetsignore` 会把 README、截图和配置文件排除在上传的站点之外。
-
 ## 技术栈
 
-原生 HTML / CSS / JS（React + Vite / Rolldown 构建），WebAssembly HEIC 解码器加 Canvas 重新编码，托管在 Cloudflare，无后端。
+原生 HTML / CSS / JS（React + Vite / Rolldown 构建），WebAssembly HEIC 解码器加 Canvas 重新编码，无后端。

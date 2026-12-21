@@ -6,7 +6,7 @@ A browser-only image format converter. Drop in HEIC photos from an iPhone, or an
 
 [Open the app](https://heic.dalewang1995.workers.dev/)
 
-![Image Converter screenshot](docs/screenshot-en.png)
+<img src="docs/screenshot-en.png" width="320" alt="Image Converter screenshot" />
 
 ## Features
 
@@ -34,8 +34,6 @@ This repository mirrors the built static site as deployed. There is no build ste
 ├── docs/
 │   ├── screenshot-en.png
 │   └── screenshot-zh.png
-├── .assetsignore
-├── wrangler.toml                   # Cloudflare Worker static-assets config
 ├── README.md
 └── README.zh-CN.md
 ```
@@ -50,16 +48,6 @@ npx serve .
 
 Opening `index.html` straight from `file://` will not work because the app uses ES modules and fetches assets.
 
-## Deploy
-
-The site is plain static files. To deploy to Cloudflare Workers static assets:
-
-```bash
-npx wrangler deploy
-```
-
-`wrangler.toml` sets the asset directory to the repository root; `.assetsignore` keeps README files, screenshots, and config out of the uploaded site.
-
 ## Tech
 
-Static HTML / CSS / JS built with React and Vite (Rolldown), a WebAssembly HEIC decoder, and Canvas re-encoding, hosted on Cloudflare. No backend.
+Static HTML / CSS / JS built with React and Vite (Rolldown), a WebAssembly HEIC decoder, and Canvas re-encoding. No backend.
